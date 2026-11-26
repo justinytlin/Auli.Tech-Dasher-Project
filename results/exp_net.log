@@ -1,0 +1,6 @@
+eegnet/all64/4-40/2s/2cls                    window 0.499  trial 0.510  (>=70%: 0% of subjects)
+eegnet/all64/4-40/3s/2cls                    window 0.496  trial 0.493  (>=70%: 0% of subjects)
+eegnet/motor21/4-40/2s/2cls                  window 0.679  trial 0.692  (>=70%: 46% of subjects)
+eegnet/motor21/4-40/3s/2cls                  window 0.698  trial 0.699  (>=70%: 52% of subjects)
+eegnet/all64/4-40/2s/3cls                    window 0.501  trial 0.501  (>=70%: 0% of subjects)
+eegnet/motor21/4-40/2s/3cls                  window 0.552  trial 0.573  (>=70%: 13% of subjects)

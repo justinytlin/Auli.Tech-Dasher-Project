@@ -1,0 +1,9 @@
+mne>=1.8
+scikit-learn>=1.5
+pyriemann>=0.7
+numpy
+scipy
+matplotlib
+joblib
+moabb
+torch

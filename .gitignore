@@ -1,0 +1,10 @@
+.venv/
+data/
+gpype/
+models/
+.claude/
+__pycache__/
+*.pyc
+.DS_Store
+results/*.npy
+results/*.png

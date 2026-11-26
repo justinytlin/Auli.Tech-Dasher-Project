@@ -1,0 +1,152 @@
+  [4dir] subject 1 done
+  [4dir] subject 2 done
+  [4dir] subject 3 done
+  [4dir] subject 4 done
+  [4dir] subject 5 done
+  [4dir] subject 6 done
+  [4dir] subject 7 done
+  [4dir] subject 8 done
+  [4dir] subject 9 done
+2a/cross-subject/4dir/cov                            window 0.504  balanced 0.504  trial 0.508  (>=70%: 22% of subjects)
+      rows = true, cols = predicted: ['left', 'right', 'feet', 'tongue']
+      left   0.55  0.21  0.15  0.10
+      right  0.20  0.50  0.15  0.15
+      feet   0.15  0.16  0.44  0.25
+      tongue 0.10  0.14  0.23  0.53
+      per subject: {1: 0.61, 2: 0.28, 3: 0.71, 4: 0.47, 5: 0.36, 6: 0.4, 7: 0.46, 8: 0.71, 9: 0.59}
+2a/cross-subject/4dir/eegnet                         window 0.505  balanced 0.505  trial 0.508  (>=70%: 22% of subjects)
+      rows = true, cols = predicted: ['left', 'right', 'feet', 'tongue']
+      left   0.55  0.22  0.16  0.07
+      right  0.17  0.53  0.18  0.12
+      feet   0.15  0.18  0.42  0.25
+      tongue 0.12  0.13  0.23  0.52
+      per subject: {1: 0.71, 2: 0.29, 3: 0.73, 4: 0.43, 5: 0.31, 6: 0.39, 7: 0.49, 8: 0.65, 9: 0.58}
+  [lr] subject 1 done
+  [lr] subject 2 done
+  [lr] subject 3 done
+  [lr] subject 4 done
+  [lr] subject 5 done
+  [lr] subject 6 done
+  [lr] subject 7 done
+  [lr] subject 8 done
+  [lr] subject 9 done
+2a/cross-subject/lr/cov                              window 0.690  balanced 0.690  trial 0.688  (>=70%: 44% of subjects)
+      rows = true, cols = predicted: ['left', 'right']
+      left   0.69  0.31
+      right  0.31  0.69
+      per subject: {1: 0.78, 2: 0.49, 3: 0.88, 4: 0.73, 5: 0.54, 6: 0.62, 7: 0.62, 8: 0.91, 9: 0.62}
+2a/cross-subject/lr/eegnet                           window 0.724  balanced 0.724  trial 0.726  (>=70%: 33% of subjects)
+      rows = true, cols = predicted: ['left', 'right']
+      left   0.72  0.28
+      right  0.27  0.73
+      per subject: {1: 0.84, 2: 0.52, 3: 0.91, 4: 0.7, 5: 0.66, 6: 0.69, 7: 0.65, 8: 0.9, 9: 0.66}
+  [ud] subject 1 done
+  [ud] subject 2 done
+  [ud] subject 3 done
+  [ud] subject 4 done
+  [ud] subject 5 done
+  [ud] subject 6 done
+  [ud] subject 7 done
+  [ud] subject 8 done
+  [ud] subject 9 done
+2a/cross-subject/ud/cov                              window 0.639  balanced 0.639  trial 0.646  (>=70%: 33% of subjects)
+      rows = true, cols = predicted: ['tongue', 'feet']
+      tongue 0.64  0.36
+      feet   0.36  0.64
+      per subject: {1: 0.58, 2: 0.43, 3: 0.81, 4: 0.6, 5: 0.64, 6: 0.53, 7: 0.61, 8: 0.85, 9: 0.76}
+2a/cross-subject/ud/eegnet                           window 0.656  balanced 0.656  trial 0.655  (>=70%: 33% of subjects)
+      rows = true, cols = predicted: ['tongue', 'feet']
+      tongue 0.62  0.38
+      feet   0.31  0.69
+      per subject: {1: 0.66, 2: 0.47, 3: 0.82, 4: 0.59, 5: 0.56, 6: 0.6, 7: 0.62, 8: 0.84, 9: 0.75}
+  [3dir] subject 1 done
+  [3dir] subject 2 done
+  [3dir] subject 3 done
+  [3dir] subject 4 done
+  [3dir] subject 5 done
+  [3dir] subject 6 done
+  [3dir] subject 7 done
+  [3dir] subject 8 done
+  [3dir] subject 9 done
+2a/cross-subject/3dir/cov                            window 0.579  balanced 0.579  trial 0.581  (>=70%: 33% of subjects)
+      rows = true, cols = predicted: ['left', 'right', 'feet']
+      left   0.58  0.23  0.19
+      right  0.22  0.56  0.22
+      feet   0.19  0.21  0.60
+      per subject: {1: 0.78, 2: 0.38, 3: 0.8, 4: 0.52, 5: 0.44, 6: 0.52, 7: 0.46, 8: 0.72, 9: 0.6}
+2a/cross-subject/3dir/eegnet                         window 0.565  balanced 0.565  trial 0.579  (>=70%: 33% of subjects)
+      rows = true, cols = predicted: ['left', 'right', 'feet']
+      left   0.61  0.17  0.23
+      right  0.22  0.50  0.28
+      feet   0.18  0.23  0.59
+      per subject: {1: 0.79, 2: 0.47, 3: 0.81, 4: 0.49, 5: 0.43, 6: 0.47, 7: 0.39, 8: 0.71, 9: 0.64}
+2a/day1-to-day2/4dir/cov/48-trials                   window 0.571  balanced 0.571  trial 0.576  (>=70%: 44% of subjects)
+      rows = true, cols = predicted: ['left', 'right', 'feet', 'tongue']
+      left   0.54  0.18  0.15  0.13
+      right  0.19  0.50  0.17  0.15
+      feet   0.10  0.07  0.62  0.21
+      tongue 0.10  0.09  0.18  0.63
+      per subject: {1: 0.7, 2: 0.4, 3: 0.77, 4: 0.5, 5: 0.39, 6: 0.38, 7: 0.6, 8: 0.74, 9: 0.71}
+2a/day1-to-day2/4dir/cov/144-trials                  window 0.636  balanced 0.636  trial 0.648  (>=70%: 56% of subjects)
+      rows = true, cols = predicted: ['left', 'right', 'feet', 'tongue']
+      left   0.61  0.17  0.13  0.08
+      right  0.18  0.62  0.12  0.07
+      feet   0.07  0.09  0.67  0.17
+      tongue 0.10  0.10  0.16  0.64
+      per subject: {1: 0.81, 2: 0.52, 3: 0.84, 4: 0.48, 5: 0.45, 6: 0.47, 7: 0.71, 8: 0.79, 9: 0.76}
+2a/day1-to-day2/4dir/cov/288-trials                  window 0.666  balanced 0.666  trial 0.676  (>=70%: 56% of subjects)
+      rows = true, cols = predicted: ['left', 'right', 'feet', 'tongue']
+      left   0.66  0.16  0.10  0.07
+      right  0.19  0.64  0.09  0.08
+      feet   0.07  0.08  0.68  0.17
+      tongue 0.07  0.11  0.14  0.68
+      per subject: {1: 0.83, 2: 0.5, 3: 0.86, 4: 0.61, 5: 0.47, 6: 0.55, 7: 0.75, 8: 0.8, 9: 0.72}
+2a/day1-to-day2/4dir/eegnet-scratch/48-trials        window 0.536  balanced 0.536  trial 0.541  (>=70%: 11% of subjects)
+      rows = true, cols = predicted: ['left', 'right', 'feet', 'tongue']
+      left   0.46  0.29  0.10  0.15
+      right  0.22  0.50  0.11  0.17
+      feet   0.11  0.13  0.54  0.22
+      tongue 0.13  0.10  0.12  0.64
+      per subject: {1: 0.62, 2: 0.47, 3: 0.61, 4: 0.52, 5: 0.32, 6: 0.37, 7: 0.62, 8: 0.61, 9: 0.73}
+2a/day1-to-day2/4dir/eegnet-scratch/144-trials       window 0.631  balanced 0.631  trial 0.637  (>=70%: 56% of subjects)
+      rows = true, cols = predicted: ['left', 'right', 'feet', 'tongue']
+      left   0.64  0.18  0.08  0.10
+      right  0.19  0.64  0.09  0.08
+      feet   0.11  0.10  0.61  0.17
+      tongue 0.12  0.13  0.11  0.64
+      per subject: {1: 0.73, 2: 0.5, 3: 0.88, 4: 0.51, 5: 0.44, 6: 0.4, 7: 0.79, 8: 0.75, 9: 0.74}
+2a/day1-to-day2/4dir/eegnet-scratch/288-trials       window 0.697  balanced 0.697  trial 0.706  (>=70%: 56% of subjects)
+      rows = true, cols = predicted: ['left', 'right', 'feet', 'tongue']
+      left   0.78  0.12  0.05  0.05
+      right  0.20  0.70  0.05  0.05
+      feet   0.11  0.10  0.63  0.16
+      tongue 0.12  0.09  0.12  0.68
+      per subject: {1: 0.8, 2: 0.56, 3: 0.84, 4: 0.58, 5: 0.62, 6: 0.47, 7: 0.88, 8: 0.82, 9: 0.78}
+2a/day1-to-day2/4dir/eegnet-ft/48-trials             window 0.557  balanced 0.557  trial 0.555  (>=70%: 33% of subjects)
+      rows = true, cols = predicted: ['left', 'right', 'feet', 'tongue']
+      left   0.58  0.18  0.14  0.10
+      right  0.17  0.56  0.14  0.14
+      feet   0.10  0.14  0.42  0.34
+      tongue 0.10  0.11  0.13  0.67
+      per subject: {1: 0.72, 2: 0.34, 3: 0.81, 4: 0.45, 5: 0.35, 6: 0.41, 7: 0.53, 8: 0.67, 9: 0.72}
+2a/day1-to-day2/4dir/eegnet-ft/144-trials            window 0.612  balanced 0.612  trial 0.615  (>=70%: 44% of subjects)
+      rows = true, cols = predicted: ['left', 'right', 'feet', 'tongue']
+      left   0.65  0.16  0.11  0.08
+      right  0.16  0.63  0.12  0.09
+      feet   0.10  0.12  0.52  0.27
+      tongue 0.11  0.11  0.13  0.64
+      per subject: {1: 0.77, 2: 0.39, 3: 0.89, 4: 0.5, 5: 0.38, 6: 0.44, 7: 0.68, 8: 0.7, 9: 0.78}
+2a/day1-to-day2/4dir/eegnet-ft/288-trials            window 0.653  balanced 0.653  trial 0.658  (>=70%: 56% of subjects)
+      rows = true, cols = predicted: ['left', 'right', 'feet', 'tongue']
+      left   0.71  0.14  0.07  0.07
+      right  0.17  0.66  0.09  0.08
+      feet   0.09  0.11  0.59  0.21
+      tongue 0.11  0.10  0.14  0.65
+      per subject: {1: 0.79, 2: 0.46, 3: 0.9, 4: 0.57, 5: 0.38, 6: 0.51, 7: 0.75, 8: 0.75, 9: 0.8}
+2a/day1-to-day2/4dir/eegnet-pretrained-only/0-trials window 0.510  balanced 0.510  trial 0.510  (>=70%: 22% of subjects)
+      rows = true, cols = predicted: ['left', 'right', 'feet', 'tongue']
+      left   0.58  0.19  0.15  0.08
+      right  0.18  0.53  0.17  0.12
+      feet   0.14  0.18  0.39  0.28
+      tongue 0.13  0.12  0.21  0.54
+      per subject: {1: 0.7, 2: 0.31, 3: 0.76, 4: 0.42, 5: 0.33, 6: 0.39, 7: 0.46, 8: 0.62, 9: 0.62}

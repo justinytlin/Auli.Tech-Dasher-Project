@@ -1,0 +1,19 @@
+Loading 104 subjects (94 dev / 10 held out)...
+4657 trials -> 18628 windows of 2s, 50.0% hand
+cross-subject  all64    csp_lda           0.615 ± 0.133
+cross-subject  all64    ts_lr             0.590 ± 0.104
+cross-subject  all64    ts_lr_recentered  0.631 ± 0.126
+within-subject all64    csp_lda           0.665 ± 0.155
+within-subject all64    ts_lr             0.674 ± 0.150
+cross-subject  motor11  csp_lda           0.600 ± 0.128
+cross-subject  motor11  ts_lr             0.615 ± 0.118
+cross-subject  motor11  ts_lr_recentered  0.661 ± 0.143
+within-subject motor11  csp_lda           0.663 ± 0.153
+within-subject motor11  ts_lr             0.659 ± 0.159
+HELD-OUT       motor11  ts_lr_recentered  0.623 ± 0.074
+cross-subject  c3czc4   csp_lda           0.566 ± 0.108
+cross-subject  c3czc4   ts_lr             0.586 ± 0.117
+cross-subject  c3czc4   ts_lr_recentered  0.608 ± 0.148
+within-subject c3czc4   csp_lda           0.619 ± 0.156
+within-subject c3czc4   ts_lr             0.615 ± 0.158
+Saved models/hand_foot.joblib and results/metrics.json

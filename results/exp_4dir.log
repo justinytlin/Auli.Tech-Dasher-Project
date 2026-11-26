@@ -1,0 +1,67 @@
+4dir/lr/cov/motor21/8-30/3s                          window 0.659  balanced 0.659  trial 0.662  (>=70%: 40% of subjects)
+      rows = true, cols = predicted: ['left', 'right']
+      left   0.66  0.34
+      right  0.34  0.66
+4dir/ud/cov/motor21/8-30/3s                          window 0.688  balanced 0.688  trial 0.690  (>=70%: 47% of subjects)
+      rows = true, cols = predicted: ['hands', 'feet']
+      hands  0.69  0.31
+      feet   0.32  0.69
+4dir/3dir/cov/motor21/8-30/3s                        window 0.521  balanced 0.521  trial 0.526  (>=70%: 16% of subjects)
+      rows = true, cols = predicted: ['left', 'right', 'feet']
+      left   0.51  0.23  0.25
+      right  0.25  0.51  0.24
+      feet   0.24  0.22  0.54
+4dir/4dir/cov/motor21/8-30/3s                        window 0.420  balanced 0.420  trial 0.426  (>=70%: 7% of subjects)
+      rows = true, cols = predicted: ['left', 'right', 'hands', 'feet']
+      left   0.40  0.16  0.23  0.21
+      right  0.17  0.41  0.23  0.20
+      hands  0.23  0.21  0.38  0.18
+      feet   0.18  0.18  0.15  0.49
+4dir/lr/eegnet/motor21/2s                            window 0.655  balanced 0.654  trial 0.668  (>=70%: 44% of subjects)
+      rows = true, cols = predicted: ['left', 'right']
+      left   0.67  0.33
+      right  0.36  0.64
+4dir/lr/eegnet/motor21/3s                            window 0.674  balanced 0.674  trial 0.679  (>=70%: 45% of subjects)
+      rows = true, cols = predicted: ['left', 'right']
+      left   0.68  0.32
+      right  0.33  0.67
+4dir/ud/eegnet/motor21/2s                            window 0.673  balanced 0.673  trial 0.693  (>=70%: 48% of subjects)
+      rows = true, cols = predicted: ['hands', 'feet']
+      hands  0.69  0.31
+      feet   0.34  0.66
+4dir/ud/eegnet/motor21/3s                            window 0.687  balanced 0.687  trial 0.691  (>=70%: 51% of subjects)
+      rows = true, cols = predicted: ['hands', 'feet']
+      hands  0.70  0.30
+      feet   0.33  0.67
+4dir/3dir/eegnet/motor21/2s                          window 0.517  balanced 0.517  trial 0.535  (>=70%: 20% of subjects)
+      rows = true, cols = predicted: ['left', 'right', 'feet']
+      left   0.52  0.27  0.21
+      right  0.27  0.53  0.21
+      feet   0.24  0.26  0.50
+4dir/3dir/eegnet/motor21/3s                          window 0.544  balanced 0.544  trial 0.548  (>=70%: 22% of subjects)
+      rows = true, cols = predicted: ['left', 'right', 'feet']
+      left   0.55  0.24  0.21
+      right  0.24  0.55  0.20
+      feet   0.22  0.25  0.53
+4dir/4dir/eegnet/motor21/2s                          window 0.417  balanced 0.417  trial 0.433  (>=70%: 6% of subjects)
+      rows = true, cols = predicted: ['left', 'right', 'hands', 'feet']
+      left   0.42  0.15  0.25  0.18
+      right  0.19  0.39  0.24  0.18
+      hands  0.24  0.21  0.39  0.16
+      feet   0.20  0.17  0.16  0.47
+4dir/4dir/eegnet/motor21/3s                          window 0.441  balanced 0.441  trial 0.442  (>=70%: 6% of subjects)
+      rows = true, cols = predicted: ['left', 'right', 'hands', 'feet']
+      left   0.43  0.16  0.23  0.17
+      right  0.17  0.44  0.21  0.17
+      hands  0.23  0.23  0.39  0.15
+      feet   0.18  0.20  0.13  0.49
+4dir/lr/eegnet/all64/3s                              window 0.674  balanced 0.674  trial 0.679  (>=70%: 45% of subjects)
+      rows = true, cols = predicted: ['left', 'right']
+      left   0.68  0.32
+      right  0.33  0.67
+4dir/4dir/eegnet/all64/3s                            window 0.428  balanced 0.428  trial 0.432  (>=70%: 5% of subjects)
+      rows = true, cols = predicted: ['left', 'right', 'hands', 'feet']
+      left   0.40  0.15  0.26  0.19
+      right  0.16  0.41  0.24  0.20
+      hands  0.23  0.20  0.41  0.16
+      feet   0.19  0.16  0.16  0.50
