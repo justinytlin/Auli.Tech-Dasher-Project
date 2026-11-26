@@ -90,17 +90,26 @@ canvas{display:block;width:100%}
 ol.how{margin:0;padding-left:20px;font-size:14px}
 ol.how li{margin:5px 0}
 h3{font-size:15px;margin:0 0 8px}
+.c-cur.wide{grid-column:span 12}
+#dasher{height:440px;border:1px solid var(--line);border-radius:8px}
+.dline{display:grid;grid-template-columns:70px 1fr;gap:8px;font-size:17px;margin:4px 0;align-items:baseline}
+.dline .k{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.dline .done{color:var(--ok);font-weight:600}.dline .wrong{color:var(--bad);font-weight:600;text-decoration:line-through}.dline .todo{color:var(--muted)}
+.dline .next{border-bottom:2px solid var(--accent)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--muted);margin:8px 0 0}
+.legend b{color:var(--ink)}
 </style>
 </head>
 <body>
 <main>
   <h1>Motor imagery cursor demo</h1>
-  <p class="sub">A person imagines one of four movements. A decoder reads their EEG and presses one of four buttons, and each press moves the cursor one step.</p>
-  <p class="notice"><b>This is a replay, not a live headset.</b> Every trial shown is a real EEG recording from a public dataset (BCI Competition IV 2a), decoded by a model that was trained on that person's first recording day and has never seen these second-day trials. To steer the cursor, the demo picks an unused recorded trial in which the participant imagined the movement that is needed next. Decoder mistakes are real and move the cursor the wrong way.</p>
+  <p class="sub">A person imagines one of four movements. A decoder reads their EEG and presses one of four buttons. The buttons either move a cursor on a grid or write words in Dasher.</p>
+  <p class="notice"><b>This is a replay, not a live headset.</b> Every trial shown is a real EEG recording from a public dataset (BCI Competition IV 2a), decoded by a model that was trained on that person's first recording day and has never seen these second-day trials. To steer, the demo picks an unused recorded trial in which the participant imagined the movement that is needed next. Decoder mistakes are real and press the wrong button.</p>
 
   <div class="controls">
     <label>Participant <select id="subj"></select></label>
-    <label>Mode <span class="seg" id="mode"><button data-v="auto" aria-pressed="true">Auto: chase targets</button><button data-v="manual" aria-pressed="false">Manual: you choose</button></span></label>
+    <label>Task <span class="seg" id="task"><button data-v="grid" aria-pressed="true">Cursor grid</button><button data-v="dasher" aria-pressed="false">Dasher words</button></span></label>
+    <label>Mode <span class="seg" id="mode"><button data-v="auto" aria-pressed="true">Auto</button><button data-v="manual" aria-pressed="false">Manual: you choose</button></span></label>
     <label>Speed <span class="seg" id="speed"><button data-v="1" aria-pressed="false">1×</button><button data-v="2" aria-pressed="true">2×</button><button data-v="4" aria-pressed="false">4×</button><button data-v="8" aria-pressed="false">8×</button></span></label>
     <label>Press only if confidence ≥ <span><input type="range" id="thr" min="25" max="80" value="40" step="1" style="vertical-align:middle;width:130px"> <span id="thrv">40%</span></span></label>
     <button class="btn primary" id="play">Play</button>
@@ -154,9 +163,16 @@ h3{font-size:15px;margin:0 0 8px}
     </div>
 
     <div class="card c-cur">
-      <h2><b>5</b> Cursor</h2>
-      <p class="what">Each press moves the cursor one square. The ring is the target.</p>
+      <h2><b>5</b> <span id="curTitle">Cursor</span></h2>
+      <p class="what" id="curWhat">Each press moves the cursor one square. The ring is the target.</p>
       <canvas id="grid"></canvas>
+      <div id="dasherBox" hidden>
+        <div class="dline" id="dTargetRow"><span class="k">Goal</span><span id="dTarget"></span></div>
+        <div class="dline"><span class="k">Written</span><span id="dOut"></span></div>
+        <canvas id="dasher"></canvas>
+        <div class="legend"><span><b>↑ tongue</b> highlight the word above</span><span><b>↓ feet</b> highlight the word below</span><span><b>→ right hand</b> write the highlighted word</span><span><b>← left hand</b> remove the last word</span></div>
+        <p class="cap">The word display is <a href="https://github.com/jbrew/dasher-js" style="color:var(--accent)">dasher-js</a> in word mode: box height is the predicted probability of each next word (top 9 shown, most likely in the middle, ⏎ ends a phrase). Its word model was trained on 43 short example phrases, so only words from those phrases can be written here.</p>
+      </div>
     </div>
   </section>
 
@@ -174,6 +190,7 @@ h3{font-size:15px;margin:0 0 8px}
         <li><b>Cue-paced.</b> The system opens a 4-second window and the person imagines one movement during it. One decision takes 6 seconds including a short gap.</li>
         <li><b>Decode.</b> The EEG is filtered to 4–40 Hz and normalised for the session. The net scores sliding 2-second windows and the scores are averaged over the trial.</li>
         <li><b>Press or hold back.</b> If the best average clears the confidence line, that button is pressed. Otherwise nothing is pressed. Raising the line trades speed for fewer wrong presses.</li>
+        <li><b>Dasher words.</b> In the Dasher task the same four buttons drive a Dasher word display: two buttons move a highlight, one zooms into the highlighted word and one zooms back out. Dasher is normally steered with a continuous pointer; this is a button mode added for this demo.</li>
         <li><b>Per-user training.</b> Each participant's decoder was trained on 288 of their own labelled trials from a different day, about 40 minutes of recording.</li>
       </ol>
       <p class="cap" id="offline"></p>
@@ -181,6 +198,9 @@ h3{font-size:15px;margin:0 0 8px}
   </div>
 </main>
 
+<script>
+/*__DASHER__*/
+</script>
 <script>
 const DATA = /*__DATA__*/null;
 const C = DATA.classes, NCH = DATA.channels.length, NTR = DATA.trace_channels.length;
@@ -192,12 +212,13 @@ DATA.subjects.forEach(s => { s.P = dec(s.probs, false); s.TR = dec(s.traces, tru
 
 function rng(seed){ return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 
-const S = { subj: 0, mode: 'auto', playing: false, speed: 2, thr: 0.40 };
+const S = { subj: 0, mode: 'auto', task: 'grid', playing: false, speed: 2, thr: 0.40 };
 function reset(){
   S.rand = rng(7 + S.subj);
   S.phase = 'idle'; S.t = 0; S.trial = null; S.intent = null; S.queued = null; S.result = null;
   S.cur = { x: 4, y: 3 }; S.pools = [[], [], [], []]; S.log = []; S.n = 0;
-  S.stats = { decisions: 0, ok: 0, bad: 0, none: 0, targets: 0, steps: 0 };
+  S.stats = { decisions: 0, ok: 0, bad: 0, none: 0, targets: 0, steps: 0, phrases: 0 };
+  dasherReset(); S.goal = []; S.phrase = []; S.did = '';
   newTarget(); renderLog(); renderStats(); setKeys(); $('verdict').innerHTML = '';
 }
 function newTarget(){ do { S.tgt = { x: Math.floor(S.rand() * GW), y: Math.floor(S.rand() * GH) }; } while (Math.abs(S.tgt.x - S.cur.x) + Math.abs(S.tgt.y - S.cur.y) < 3); }
@@ -208,7 +229,15 @@ function pickTrial(c){
     for (let i = idx.length - 1; i > 0; i--){ const j = Math.floor(S.rand() * (i + 1)); [idx[i], idx[j]] = [idx[j], idx[i]]; } S.pools[c] = idx; }
   return S.pools[c].pop();
 }
+function nextPhrase(){ const r = DZ.reachable; S.phrase = (r[Math.floor(S.rand() * r.length)] + ' ' + END).split(' '); S.goal = S.goal.concat(S.phrase); }
+function goodWords(){ const o = dasherTokens(); let n = 0; while (n < o.length && S.mode === 'auto' && o[n] === S.goal[n]) n++; return n; }
 function autoIntent(){
+  if (S.task === 'dasher'){
+    dasherFinish(); const o = dasherTokens();
+    if (!S.goal.length) nextPhrase();
+    else if (o.length === S.goal.length && goodWords() === o.length){ S.stats.phrases++; nextPhrase(); }
+    return dasherIntent(S.goal);
+  }
   const dx = S.tgt.x - S.cur.x, dy = S.tgt.y - S.cur.y;
   if (Math.abs(dx) >= Math.abs(dy)) return dx < 0 ? 0 : 1;
   return dy > 0 ? 2 : 3;
@@ -224,8 +253,10 @@ function decide(){
   st.decisions++;
   if (pressed === null) st.none++; else {
     pressed === S.intent ? st.ok++ : st.bad++;
-    S.cur.x = Math.max(0, Math.min(GW - 1, S.cur.x + C[pressed].dx)); S.cur.y = Math.max(0, Math.min(GH - 1, S.cur.y + C[pressed].dy)); st.steps++;
-    if (S.cur.x === S.tgt.x && S.cur.y === S.tgt.y){ st.targets++; newTarget(); }
+    st.steps++;
+    if (S.task === 'dasher') S.did = dasherPress(pressed);
+    else { S.cur.x = Math.max(0, Math.min(GW - 1, S.cur.x + C[pressed].dx)); S.cur.y = Math.max(0, Math.min(GH - 1, S.cur.y + C[pressed].dy));
+      if (S.cur.x === S.tgt.x && S.cur.y === S.tgt.y){ st.targets++; newTarget(); } }
   }
   S.result = { pressed, conf: a[best], best };
   S.log.unshift({ n: S.n, intent: S.intent, pressed, conf: a[best] }); S.log.length = Math.min(S.log.length, 8);
@@ -234,6 +265,7 @@ function decide(){
   if (pressed === null) v.innerHTML = `<b class="none">No press</b><br>best guess ${C[best].arrow} at ${(a[best] * 100).toFixed(0)}%, below the line`;
   else if (pressed === S.intent) v.innerHTML = `<b class="ok">Pressed ${C[pressed].arrow} — correct</b><br>${(a[best] * 100).toFixed(0)}% confidence`;
   else v.innerHTML = `<b class="bad">Pressed ${C[pressed].arrow} — wrong</b><br>imagined ${C[S.intent].imagery.toLowerCase()} (${C[S.intent].arrow})`;
+  if (S.task === 'dasher' && pressed !== null) v.innerHTML += '<br>' + esc(S.did);
 }
 function setKeys(){
   document.querySelectorAll('.key').forEach(k => { const c = +k.dataset.c; k.className = 'key';
@@ -249,8 +281,11 @@ function renderLog(){
 function renderStats(){
   const st = S.stats, presses = st.ok + st.bad, sec = st.decisions * (T_CUE + T_IMG + T_RES);
   const items = [[st.decisions, 'Decisions'], [presses, 'Button presses'], [presses ? (100 * st.ok / presses).toFixed(0) + '%' : '–', 'Presses correct'],
-    [st.decisions ? (100 * st.none / st.decisions).toFixed(0) + '%' : '–', 'Held back (no press)'], [st.targets, 'Targets reached'],
-    [Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'), 'Time for the user'], [sec ? (60 * st.ok / sec).toFixed(1) : '–', 'Correct presses / min']];
+    [st.decisions ? (100 * st.none / st.decisions).toFixed(0) + '%' : '–', 'Held back (no press)']];
+  if (S.task === 'dasher'){ const o = dasherTokens(), w = (S.mode === 'auto' ? o.slice(0, goodWords()) : o).filter(t => t !== END).length;
+    items.push([w, S.mode === 'auto' ? 'Correct words written' : 'Words written']); if (S.mode === 'auto') items.push([st.phrases, 'Phrases finished']);
+    items.push([Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'), 'Time for the user'], [sec ? (60 * w / sec).toFixed(1) : '–', 'Words / min']);
+  } else items.push([st.targets, 'Targets reached'], [Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'), 'Time for the user'], [sec ? (60 * st.ok / sec).toFixed(1) : '–', 'Correct presses / min']);
   $('stats').innerHTML = items.map(([v, k]) => `<div class="stat"><div class="v">${v}</div><div class="k">${k}</div></div>`).join('');
 }
 
@@ -305,6 +340,17 @@ function drawGrid(){
   g.fillStyle = S.result && S.phase === 'result' ? (S.result.pressed === null ? css('--warn') : S.result.pressed === S.intent ? css('--ok') : css('--bad')) : css('--accent');
   g.beginPath(); g.arc(ox + (S.cur.x + .5) * cell, oy + (S.cur.y + .5) * cell, cell * .2, 0, 6.2832); g.fill();
 }
+function esc(t){ return String(t).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c])); }
+function drawDasher(){
+  dasherDraw($('dasher'), css('--accent'));
+  const o = dasherTokens(), auto = S.mode === 'auto', g = auto ? goodWords() : o.length, from = Math.max(0, o.length - 14);
+  const html = (from ? '… ' : '') + o.slice(from).map((t, i) => `<span class="${from + i < g ? (auto ? 'done' : '') : 'wrong'}">${esc(t)}</span>`).join(' ') || '<span class="todo">nothing yet</span>';
+  if (S.dOut !== html) $('dOut').innerHTML = S.dOut = html;
+  $('dTargetRow').hidden = !auto;
+  if (auto){ const start = S.goal.length - S.phrase.length;
+    const th = S.phrase.map((t, i) => `<span class="${start + i < g ? 'done' : start + i === g && o.length === g ? 'next' : 'todo'}">${esc(t)}</span>`).join(' ') || '<span class="todo">press Play to get a phrase</span>';
+    if (S.dTarget !== th) $('dTarget').innerHTML = S.dTarget = th; }
+}
 function renderIntent(){
   const ph = $('phase'), live = S.phase !== 'idle';
   $('intent').textContent = S.intent === null ? '–' : C[S.intent].imagery;
@@ -317,6 +363,7 @@ function renderIntent(){
 let last = performance.now();
 function frame(now){
   const dt = Math.min(.1, (now - last) / 1000) * S.speed; last = now;
+  if (S.playing || S.mode === 'manual') dasherStep(dt);
   if (S.phase === 'idle'){
     if (S.mode === 'auto' && S.playing) startTrial(autoIntent());
     else if (S.mode === 'manual' && S.queued !== null){ const q = S.queued; S.queued = null; startTrial(q); }
@@ -326,7 +373,7 @@ function frame(now){
     else if (S.phase === 'imagery' && S.t >= T_IMG){ S.phase = 'result'; S.t = 0; decide(); }
     else if (S.phase === 'result' && S.t >= T_RES){ S.phase = 'idle'; S.t = 0; setKeys(); }
   }
-  renderIntent(); drawEEG(); drawMap(); drawBars(); drawGrid();
+  renderIntent(); drawEEG(); drawMap(); drawBars(); S.task === 'dasher' ? drawDasher() : drawGrid();
   requestAnimationFrame(frame);
 }
 
@@ -338,6 +385,11 @@ $('subj').innerHTML = DATA.subjects.map((s, i) => `<option value="${i}">${s.name
 $('subj').addEventListener('change', e => { S.subj = +e.target.value; setPlaying(false); applySubject(); });
 seg('mode', v => { S.mode = v; setPlaying(false); $('play').disabled = v === 'manual'; $('manual').hidden = $('manualHint').hidden = v !== 'manual'; reset(); });
 seg('speed', v => { S.speed = +v; });
+seg('task', v => { S.task = v; setPlaying(false); const d = v === 'dasher';
+  $('grid').hidden = d; $('dasherBox').hidden = !d; document.querySelector('.c-cur').classList.toggle('wide', d);
+  $('curTitle').textContent = d ? 'Dasher (words)' : 'Cursor';
+  $('curWhat').textContent = d ? 'Each press moves the highlight, writes the highlighted word or removes the last word.' : 'Each press moves the cursor one square. The ring is the target.';
+  reset(); });
 $('thr').addEventListener('input', e => { S.thr = e.target.value / 100; $('thrv').textContent = e.target.value + '%'; });
 $('play').addEventListener('click', () => setPlaying(!S.playing));
 $('reset').addEventListener('click', () => { setPlaying(false); reset(); });

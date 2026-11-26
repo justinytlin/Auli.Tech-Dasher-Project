@@ -1,6 +1,7 @@
 .venv/
 data/
 gpype/
+vendor/
 models/
 .claude/
 __pycache__/

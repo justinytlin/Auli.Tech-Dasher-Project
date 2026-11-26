@@ -153,6 +153,28 @@ Decoders in the demo (accuracy per trial on the unseen day, chance 25%): partici
 B 76% (subject 9), C 50% (subject 6). `demo/template.html` is the page source; `build_demo.py`
 retrains the decoders and injects the data.
 
+### Dasher words task (dasher-js)
+
+The page's **Task** switch swaps the cursor grid for [dasher-js](https://github.com/jbrew/dasher-js)
+(MIT, Jamie Brew) in word mode, driven by the same four decoded buttons:
+tongue ↑ / feet ↓ move a highlight through the predicted next words, right hand → zooms into the
+highlighted word (writes it), left hand ← zooms back out (removes the last word).
+`demo/dasher_task.js` is the controller; `build_demo.py` bundles it with the dasher-js sources into the page.
+
+```bash
+git clone https://github.com/jbrew/dasher-js vendor/dasher-js   # once
+.venv/bin/python build_demo.py --page-only                      # rebuild the page without retraining
+```
+
+- Uses dasher-js's own model, view, renderer and word n-gram model. Added here: the button mode
+  (Dasher is normally steered with a pointer), a cut to the 9 most likely words per step with the
+  most likely in the middle, and box sizes limited to 6–40% so every word stays readable.
+- The word model is trained on 43 short example phrases in `demo/dasher_task.js`; only those words can be written.
+  With no decoder errors a word costs 1.9 presses on average (including the end-of-phrase press).
+- Simulated hour of auto mode (600 decisions at 6 s each, confidence line 40%, recorded trials reused
+  once each class runs out): participant A 3.6 correct words/min (88% of presses correct),
+  B 1.7 words/min (68%), C 0 words/min (48%; errors undo words as fast as they are written).
+
 ## Limitations
 
 - Above chance but not usable as a cursor yet.

@@ -9,9 +9,16 @@ For each demo participant (BCI Competition IV 2a):
   * export, per day-2 trial: what was imagined, the decoder probabilities over
     time, a few EEG channels, and a per-electrode band-power map
 The page replays these recorded trials; nothing in it is scripted or simulated EEG.
+
+The page's "Dasher words" task drives dasher-js (https://github.com/jbrew/dasher-js, MIT,
+cloned into vendor/dasher-js) with the four buttons; its sources are bundled into the page.
+
+    .venv/bin/python build_demo.py --page-only   # rebuild the page without retraining
 """
 import base64
 import json
+import re
+import sys
 from pathlib import Path
 
 import mne
@@ -93,7 +100,38 @@ def build_subject(s):
     }
 
 
+DASHER_SRC = ["core/DasherModel.js", "core/DasherView.js", "core/DasherRenderer.js",
+              "models/localNgrams.js", "models/NgramLanguageModel.js"]
+DASHER_API = ["DasherModel", "DasherView", "render", "NgramLanguageModel", "buildNgramIndex",
+              "NORMALIZATION", "ORIGIN_X", "ORIGIN_Y", "MAX_Y"]
+
+
+def dasher_bundle():
+    """dasher-js ES modules as one plain script exposing the global DJS, plus our button controller."""
+    lib = ROOT / "vendor" / "dasher-js"
+    parts = []
+    for f in DASHER_SRC:
+        js = (lib / "src" / f).read_text()
+        js = re.sub(r"^import\s[\s\S]*?from\s*[\"'][^\"']+[\"'];?\s*$", "", js, flags=re.M)
+        js = re.sub(r"^export default \w+;\s*$", "", js, flags=re.M)
+        parts.append(re.sub(r"^export\s+", "", js, flags=re.M))
+    notice = "/* dasher-js (c) 2026 Jamie Brew, MIT License: https://github.com/jbrew/dasher-js\n" + \
+        (lib / "LICENSE").read_text() + "*/\n"
+    return (notice + "const DJS = (() => {\n" + "\n".join(parts) + "\nreturn {" + ", ".join(DASHER_API) + "};\n})();\n"
+            + (ROOT / "demo" / "dasher_task.js").read_text())
+
+
+def write_page(payload_json):
+    template = (ROOT / "demo" / "template.html").read_text()
+    out = ROOT / "demo" / "index.html"
+    out.write_text(template.replace("/*__DASHER__*/", dasher_bundle()).replace("/*__DATA__*/null", payload_json))
+    print(f"Wrote {out} ({out.stat().st_size / 1e6:.1f} MB)")
+
+
 def main():
+    cache = ROOT / "data" / "cache" / "demo_payload.json"
+    if "--page-only" in sys.argv:
+        return write_page(cache.read_text())
     ch = D.load_subject(1)[3]
     payload = {
         "classes": [{"key": "left", "imagery": "Left hand", "arrow": "←", "dx": -1, "dy": 0},
@@ -104,10 +142,8 @@ def main():
         "trace_clip_uv": TRACE_CLIP_UV, "win_sec": WIN, "hop_sec": HOP, "trial_sec": 4.0,
         "subjects": [build_subject(s) for s in SUBJECTS],
     }
-    template = (ROOT / "demo" / "template.html").read_text()
-    out = ROOT / "demo" / "index.html"
-    out.write_text(template.replace("/*__DATA__*/null", json.dumps(payload, separators=(",", ":"))))
-    print(f"Wrote {out} ({out.stat().st_size / 1e6:.1f} MB)")
+    cache.write_text(json.dumps(payload, separators=(",", ":")))
+    write_page(cache.read_text())
 
 
 if __name__ == "__main__":
